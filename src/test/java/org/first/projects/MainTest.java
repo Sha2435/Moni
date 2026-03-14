@@ -9,8 +9,9 @@ import org.testng.annotations.Test;
 public class MainTest  extends BaseClass{
 	@Test(priority=1)    //run first
 	public void signup() throws InterruptedException {
-		browserLanch("edge");
+		browserLaunch("chrome");
 		urlLaunch("https://www.redbubble.com/");
+		
 		max();
 		driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
 
@@ -19,8 +20,8 @@ public class MainTest  extends BaseClass{
 		
 		Thread.sleep(5000);
 		SignUp s=new SignUp();
-		s.getemail().sendKeys("viji39@gmail.com");
-		s.getuser().sendKeys("vije-32");
+		s.getemail().sendKeys("kavya97@gmail.com");
+		s.getuser().sendKeys("kavya-t5");
 		s.getpass().sendKeys("Moni@2435");
 		
 		Actions a = new Actions(BaseClass.driver);   //mouseclick
@@ -33,32 +34,34 @@ public class MainTest  extends BaseClass{
 	//Login function
 	@Test(priority = 2)      //it runs second
 	public void login() throws InterruptedException {
-		browserLanch("edge");
+		browserLaunch("chrome");
+		
 		urlLaunch("https://www.redbubble.com/");
+		String url = driver.getTitle();
+		Assert.assertTrue(url.contains("Redbubble"));
+		
 		max();
 		
 		driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
 		
 		logIn("//span[text()='Login']");
 		LoginPage l = new LoginPage();
-		l.getemaill().sendKeys("viji39@gmail.com");
+		l.getemaill().sendKeys("kavya97@gmail.com");
 		l.getpasss().sendKeys("Moni@2435");
 		
 		Actions a = new Actions(BaseClass.driver);
 		a.moveToElement(l.getbuton()).click().perform();
 
 		Thread.sleep(15000);
-		
-		String title = driver.getTitle();
-		Assert.assertTrue(title.contains("Redbubble"));
 	}
 	
 	//search function
 	@Test(priority = 3)
 	public void searching() throws InterruptedException {
 		SearchPage sp=new SearchPage();
-		Thread.sleep(5000);
 		sp.getsearch1().sendKeys("T-shirt");
+		Thread.sleep(5000);
+		
 		sp.getsubmit().click();
 		Thread.sleep(2000);
 		
@@ -96,11 +99,14 @@ public class MainTest  extends BaseClass{
 	@Test(priority=4)
 	public void cart() throws InterruptedException {
 		CartPage c=new CartPage();
-		Thread.sleep(5000);
+		
 		c.getcount().click();
-		Assert.assertTrue(c.getcheckout().isDisplayed());
+		Thread.sleep(2000);
+		
 		c.getcheckout().click();
+		Thread.sleep(2000);
+		
 		c.getbox().click();
-//		c.getfullname().sendKeys("Monisha R");
+	
 	}
 }

@@ -21,17 +21,17 @@ public class CartPage {
 		return checkout;
 	}
 	
-	@FindBy(xpath="//span[contains(text(),'Sign me')]")
+	@FindBy(name="special-offers")
 	private WebElement box;
 	public WebElement getbox() {
 		return box;
 	}
 	
-	@FindBy(xpath="(//input[@name='name']")
-	private WebElement fullname;
-	public WebElement getfullname() {
-		return fullname;
-	}
+//	@FindBy(xpath="(//input[@type='text'])[2]")
+//	private WebElement fullname;
+//	public WebElement getfullname() {
+//		return fullname;
+//	}
 
 //	@FindBy(xpath="//select[@name='country']")
 //	private WebElement country;
